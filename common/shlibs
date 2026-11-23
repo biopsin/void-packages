@@ -3019,6 +3019,7 @@ libkj-async.so.1.4.0 capnproto-1.4.0_1
 libkj-http.so.1.4.0 capnproto-1.4.0_1
 libkj-test.so.1.4.0 capnproto-1.4.0_1
 libytnef.so.0 ytnef-1.8_1
+libytdlp.so.0 libytdlp.so.0.3.0_1
 libpisock.so.9 pilot-link-0.12.5_1
 libpisync.so.1 pilot-link-0.12.5_1
 libpitcl.so.0 pilot-link-0.12.5_1

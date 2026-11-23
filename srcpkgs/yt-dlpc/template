@@ -1,0 +1,26 @@
+# Template file for 'yt-dlpc'
+pkgname=yt-dlpc
+version=20261107
+revision=1
+_commit=fac499cd710309e44868031e61216c72737d92e2
+wrksrc="${pkgname}-${_commit}"
+build_style=gnu-makefile
+make_check_target=test_main
+hostmakedepends="git pkg-config"
+makedepends="libcurl-devel ffmpeg6-devel quickjs-ng-devel"
+depends="sqlite"
+short_desc="Video downloader in C"
+maintainer="biopsin <biopsin@tuta.io>"
+license="GPL-2.0-only"
+homepage="https://git.cloudnuke.org/yt-dlpc.git"
+
+do_fetch() {
+	mkdir -p "${wrksrc}"
+	git clone https://git.cloudnuke.org/yt-dlpc.git "${wrksrc}"
+}
+
+post_install() {
+	rm ${DESTDIR}/usr/lib/*.a
+
+	vlicense LICENSE
+}
