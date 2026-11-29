@@ -1,8 +1,8 @@
 # Template file for 'libSwell'
 pkgname=libSwell
-version=231228
+version=261128
 revision=1
-_commit="30ac15c6845d2964440e684db2147330521ab2b6"
+_commit="82ddce851e11eb2fad1a3524fb959b2b429d5d8a"
 wrksrc="WDL-${_commit}"
 hostmakedepends="pkg-config"
 makedepends="gtk+3-devel libXi-devel glew-devel"
@@ -11,13 +11,13 @@ maintainer="biopsin <biopsin@tuta.io>"
 license="GPL-2-or-later"
 homepage="https://github.com/justinfrankel/WDL"
 distfiles="${homepage}/archive/${_commit}.zip"
-checksum=369358caa0c1814f77080519885949e87bb47f64aa53c0ed04afa61f7cfce5c9
+checksum=75b807ba76b072e53848bde064f35ad0845c5d5be4e2403ab87788b8014d21ea
 
 do_build() {
     cd ${wrksrc}/WDL/swell
-	make ${make_build_args}
+	make
     # Create the default colortheme
-    make ${make_build_args} libSwell.colortheme
+    make libSwell.colortheme
 }
 
 do_install() {

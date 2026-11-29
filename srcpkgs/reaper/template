@@ -1,6 +1,6 @@
 # Template file for 'reaper'
 pkgname=reaper
-version=6.83
+version=7.86
 revision=1
 archs="i686 x86_64 aarch64 armv7l"
 wrksrc="reaper_linux_${XBPS_TARGET_MACHINE}"
@@ -17,7 +17,7 @@ nopie=yes
 # TODO: Build our own libSwell.so
 
 case "${XBPS_TARGET_MACHINE}" in
-	x86_64) checksum=8a2a07bdc6f5c7ed4fe608040e7c32bc54ba6c1648c521c9511c5e75e0973908 ;;
+	x86_64) checksum=c2f9d8616bd1dc6175993b82451e1c6e352c6761e7ae6d72400a3f3dfb03bedb ;;
 	i686) checksum=85827da1dcccb0cc6cfc3c4393581e1999dbc3de3fdb3794cb095819a5d62da2 ;;
 	armv7l) checksum=117daa711a1e67156994e56ca76bada6349536fab6f239ff65422d4183c8e4a5 ;;
 	aarch64) checksum=70564397a87a7980ae1f2fcadc5b1643c8337ade2a1aa180adb0dcbe03e14553 ;;
@@ -33,8 +33,6 @@ do_install() {
 	vmkdir usr/share/icons/hicolor/256x256/apps
 	vinstall Resources/main.png 0644 usr/share/icons/hicolor/256x256/apps \
 		cockos-reaper
-	vinstall Resources/reamote.png 0644 usr/share/icons/hicolor/256x256/apps \
-		cockos-reamote
 	for i in cockos-reaper-backup cockos-reaper-document cockos-reaper-theme \
 		cockos-reaper-peak cockos-reaper-template cockos-reaper-template2; do
 		vinstall "Resources/${i}.png" 0644 usr/share/icons/hicolor/256x256/apps
@@ -46,7 +44,7 @@ do_install() {
 		vdoc "${i}"
 	done
 
-	for i in whatsnew.txt EULA.txt Docs uninstall-reaper.sh; do
+	for i in whatsnew.txt EULA.txt Docs uninstall-reaper.sh libSwell.so; do
 		rm -r "${DESTDIR}/usr/libexec/reaper/${i}"
 	done
 
